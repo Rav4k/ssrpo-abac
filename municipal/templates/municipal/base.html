@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Городские заявки{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'municipal/board.css' %}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="{% url 'board' %}">Городские заявки</a>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="button button-outline">Выйти</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="shell main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

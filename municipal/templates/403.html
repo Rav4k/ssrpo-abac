@@ -1,0 +1,9 @@
+{% extends "municipal/base.html" %}
+{% block title %}Доступ закрыт · Городские заявки{% endblock %}
+{% block content %}
+  <section class="login-panel">
+    <h1>Доступ закрыт</h1>
+    {% if exception %}<p>{{ exception }}</p>{% endif %}
+    <a href="{% url 'board' %}">К списку заявок</a>
+  </section>
+{% endblock %}

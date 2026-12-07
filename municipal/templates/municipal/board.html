@@ -1,0 +1,55 @@
+{% extends "municipal/base.html" %}
+{% block content %}
+  <section class="board-heading" aria-labelledby="board-title">
+    <h1 id="board-title">Заявки на работы</h1>
+    <dl class="scope">
+      <div>
+        <dt>Роль</dt>
+        <dd>{{ profile.get_role_display }}</dd>
+      </div>
+      <div>
+        <dt>Вид работ</dt>
+        <dd>{{ profile.get_work_type_display|default:"Все виды работ" }}</dd>
+      </div>
+      <div>
+        <dt>Район</dt>
+        <dd>{{ profile.get_district_display|default:"Все районы" }}</dd>
+      </div>
+      <div>
+        <dt>Статус</dt>
+        <dd>{{ status_scope }}</dd>
+      </div>
+    </dl>
+  </section>
+  {% if messages %}
+    <div class="notice" role="status">
+      {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  {% if rows %}
+    <ul class="requests" aria-label="Доступные заявки" role="list">
+      {% for job, transition in rows %}
+        <li class="request">
+          <div class="job-info">
+            <p class="request-number">Заявка №{{ job.pk }}</p>
+            <h2>{{ job.title }}</h2>
+            <p class="job-details">{{ job.get_work_type_display }} · {{ job.get_district_display }} район</p>
+          </div>
+          <div class="request-controls">
+            <span class="status status-{{ job.status }}">{{ job.get_status_display }}</span>
+            {% if transition %}
+              <form method="post" action="{% url 'change_status' job.pk %}">
+                {% csrf_token %}
+                <button class="button button-primary" type="submit" name="target" value="{{ transition.0 }}">
+                  {{ transition.1 }}
+                </button>
+              </form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">Сейчас нет заявок, доступных для просмотра.</p>
+  {% endif %}
+{% endblock %}
